@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: access_feature
+title: 门禁与访客停车管理视图
+scope:
+    - src/views/access/
+    - src/mock/access.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: service_feature
+    - path: shared_infrastructure

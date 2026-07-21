@@ -1,0 +1,16 @@
+schema_version: 1
+module_path: ""
+title: ipark 园区智慧管理平台前端工程
+scope:
+    - README.md
+    - .gitignore
+    - index.html
+    - package.json
+    - package-lock.json
+    - tsconfig.json
+    - tsconfig.app.json
+    - tsconfig.node.json
+    - vite.config.ts
+source_files: []
+depends_on: []
+related_to: []

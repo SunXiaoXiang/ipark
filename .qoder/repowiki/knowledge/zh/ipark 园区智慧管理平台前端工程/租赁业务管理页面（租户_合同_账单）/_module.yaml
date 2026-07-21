@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: lease_feature
+title: 租赁业务管理页面（租户/合同/账单）
+scope:
+    - src/views/lease/
+    - src/mock/lease.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: asset_feature
+    - path: shared_infrastructure

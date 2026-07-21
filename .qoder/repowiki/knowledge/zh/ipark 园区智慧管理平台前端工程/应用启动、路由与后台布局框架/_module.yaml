@@ -1,0 +1,17 @@
+schema_version: 1
+module_path: shared_infrastructure
+title: 应用启动、路由与后台布局框架
+scope:
+    - src/components/layout/
+    - src/styles/
+    - src/router/
+    - src/App.vue
+    - src/main.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: access_feature
+    - path: asset_feature
+    - path: lease_feature
+    - path: property_feature
+    - path: service_feature

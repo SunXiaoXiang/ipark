@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: asset_feature
+title: 园区资产视图与 Mock 数据
+scope:
+    - src/views/asset/
+    - src/mock/asset.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: lease_feature
+    - path: property_feature
+    - path: shared_infrastructure

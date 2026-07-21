@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: service_feature
+title: 企业服务门户页面（企业通讯录/会议室预约/服务工单）
+scope:
+    - src/views/service/
+    - src/mock/service.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: access_feature
+    - path: shared_infrastructure

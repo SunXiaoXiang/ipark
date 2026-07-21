@@ -1,0 +1,109 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: zh-CN
+branch: Q0DeR-MaG1C-BrAnCh-Fo2-NoN-GiT-Or-No-C0MmIt
+nodes_managed: true
+exported_at: "2026-07-21T05:08:52Z"
+modules:
+    "":
+        dir_name: ipark 园区智慧管理平台前端工程
+        title: ipark 园区智慧管理平台前端工程
+        scope:
+            - README.md
+            - .gitignore
+            - index.html
+            - package.json
+            - package-lock.json
+            - tsconfig.json
+            - tsconfig.app.json
+            - tsconfig.node.json
+            - vite.config.ts
+        source_files: []
+        children:
+            - access_feature
+            - asset_feature
+            - lease_feature
+            - property_feature
+            - service_feature
+            - shared_infrastructure
+        depends_on: []
+        related_to: []
+    access_feature:
+        dir_name: 门禁与访客停车管理视图
+        title: 门禁与访客停车管理视图
+        scope:
+            - src/views/access/
+            - src/mock/access.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: service_feature
+            - path: shared_infrastructure
+    asset_feature:
+        dir_name: 园区资产视图与 Mock 数据
+        title: 园区资产视图与 Mock 数据
+        scope:
+            - src/views/asset/
+            - src/mock/asset.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: lease_feature
+            - path: property_feature
+            - path: shared_infrastructure
+    lease_feature:
+        dir_name: 租赁业务管理页面（租户_合同_账单）
+        title: 租赁业务管理页面（租户/合同/账单）
+        scope:
+            - src/views/lease/
+            - src/mock/lease.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: asset_feature
+            - path: shared_infrastructure
+    property_feature:
+        dir_name: 物业管理功能页面（能耗_巡检_工单）
+        title: 物业管理功能页面（能耗/巡检/工单）
+        scope:
+            - src/views/property/
+            - src/mock/property.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: asset_feature
+            - path: shared_infrastructure
+    service_feature:
+        dir_name: 企业服务门户页面（企业通讯录_会议室预约_服务工单）
+        title: 企业服务门户页面（企业通讯录/会议室预约/服务工单）
+        scope:
+            - src/views/service/
+            - src/mock/service.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: access_feature
+            - path: shared_infrastructure
+    shared_infrastructure:
+        dir_name: 应用启动、路由与后台布局框架
+        title: 应用启动、路由与后台布局框架
+        scope:
+            - src/components/layout/
+            - src/styles/
+            - src/router/
+            - src/App.vue
+            - src/main.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: access_feature
+            - path: asset_feature
+            - path: lease_feature
+            - path: property_feature
+            - path: service_feature

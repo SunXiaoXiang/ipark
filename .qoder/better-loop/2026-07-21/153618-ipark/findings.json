@@ -1,0 +1,188 @@
+{
+  "summary": {
+    "projectName": "ipark",
+    "locale": "zh-CN",
+    "modelId": "agent-work-loop-v4",
+    "reportContractVersion": 24,
+    "overview": "ipark 是基于 Vue 3 + Vite 的园区管理前端骨架项目。项目证据通过直接文件检查获得（高置信度），会话证据有限（2 个会话、0 个可重建任务片段，低置信度）。当前项目未纳入版本控制、无 agent 入口与独立校验层，交付验收与学习回路均未建立。优先动作：① 初始化 Git 仓库以解锁交付验收与回滚；② 添加 AGENTS.md 与 typecheck/lint 脚本以建立上下文路由与快速反馈；③ 锁定 Node 运行时并补充 setup/doctor 命令以实现可复现启动。",
+    "aiAgentPractice": {
+      "inspectedSurfaces": [
+        "Plugins",
+        "Memories",
+        "Skills",
+        "Custom Agents"
+      ],
+      "coverageRows": [
+        {
+          "surface": "Plugins",
+          "scopes": [
+            "Global"
+          ],
+          "count": 8,
+          "paths": [
+            "better-loop",
+            "chrome-devtools-mcp",
+            "context7",
+            "design-review",
+            "qoder-create-plugin"
+          ]
+        },
+        {
+          "surface": "Memories",
+          "scopes": [
+            "Project"
+          ],
+          "count": 9,
+          "paths": [
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_build_configuration/Vite_项目_npm_脚本命令.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_introduction/iPark项目定位与核心能力.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_introduction/Vue_3_+_TS_+_Vite_模板项目定位.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_introduction/空间管理模块功能定义.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_introduction/楼层爆炸图与剖析图功能实现.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_introduction/招商引进功能模块规划.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_tech_stack/Three.js_3D可视化技术栈.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_tech_stack/Three.js作为3D渲染核心技术栈.md",
+            "~/.qoder/memories/019e5d59/projects/Users-sunxiaoxiang-qoder-ipark/project_tech_stack/Vue_3_前端技术栈.md"
+          ]
+        },
+        {
+          "surface": "Skills",
+          "scopes": [
+            "Project"
+          ],
+          "count": 0,
+          "paths": []
+        },
+        {
+          "surface": "Custom Agents",
+          "scopes": [
+            "Project"
+          ],
+          "count": 0,
+          "paths": []
+        }
+      ]
+    },
+    "suggestions": [],
+    "assignmentSummaries": [],
+    "dimensions": [
+      {
+        "id": "task-understanding",
+        "label": "任务理解",
+        "score": 30,
+        "summary": "无 agent 入口文件与权威上下文；README 为 Vite 默认模板；会话证据不足以重建任务意图与验收边界。",
+        "findingRefs": [
+          "no-agent-entrypoint"
+        ]
+      },
+      {
+        "id": "controlled-execution",
+        "label": "可控执行",
+        "score": 38,
+        "summary": "基础 dev/build/preview 命令可用且 lockfile 存在，但运行时版本未锁定、无 setup/doctor 自诊断路径，权限边界未观测。",
+        "findingRefs": [
+          "no-reproducible-setup"
+        ]
+      },
+      {
+        "id": "change-validation",
+        "label": "改动验证",
+        "score": 22,
+        "summary": "无独立校验层（test/lint/typecheck 均缺失）；类型检查仅嵌入完整 build；失败诊断与重校验路径不存在。",
+        "findingRefs": [
+          "no-validation-layers"
+        ]
+      },
+      {
+        "id": "reliable-delivery",
+        "label": "可靠交付",
+        "score": 16,
+        "summary": "项目未纳入版本控制；无提交历史、diff、分支、PR/CI 或回滚路径；当前为纯前端 mock 骨架，高风险审批暂不适用。",
+        "findingRefs": [
+          "no-version-control"
+        ]
+      },
+      {
+        "id": "learning-capture",
+        "label": "经验沉淀",
+        "score": 35,
+        "summary": "仅有 2 个会话、0 个可重建任务片段；覆盖检测为 insufficient-episodes，无法区分重复工作或维护漂移。",
+        "findingRefs": [
+          "insufficient-learning-evidence"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "no-version-control",
+      "title": "项目未纳入版本控制，交付验收与回滚路径缺失",
+      "severity": "High",
+      "reason": "项目根目录无 .git，core-change-watch 分析器因「不是 Git 仓库」失败。无提交历史、diff、分支、revert、blame、PR 或 CI，agent 改动无法被追踪、回滚或审查。这是所有依赖 Git 的交付安全机制（分支保护、review、pre-push hook）的前置缺失。预期结果：项目纳入版本控制并具备 base 分支与提交历史；owner 为项目维护者；验证方式为 git status 与 git log 正常工作。",
+      "expectedOutput": [
+        "项目根目录有 .git，git status 与 git log 正常工作，存在至少一条提交历史。"
+      ],
+      "expectedArtifact": "Git repository",
+      "aiFixPrompt": "/better-loop fix this issue\n\n在项目根初始化 Git 仓库，创建初始提交并设置默认分支。.gitignore 已存在，确认其覆盖 node_modules 与 dist。\n\n## Validation\n\n- `git status` 成功返回工作区状态\n- `git log` 显示初始提交\n- `git diff` 可对比工作区与 HEAD",
+      "dimensionRefs": [
+        "reliable-delivery"
+      ]
+    },
+    {
+      "id": "no-agent-entrypoint",
+      "title": "无 agent 入口文件，上下文与风险路由缺失",
+      "severity": "Medium",
+      "reason": "根目录无 AGENTS.md/CLAUDE.md/.cursor rules。README 为 Vite 默认模板（6 行），无项目定位、目录职责、命令指针或高风险区域。生成物文件 auto-imports.d.ts 与 components.d.ts 未标注为生成物。agent 必须遍历整个仓库推断结构，无法跟随任务到正确的上下文边界与校验路径。预期结果：80-150 行导航式入口含项目定位、目录路由、命令指针与风险区域；owner 为项目维护者；验证方式为入口文件路径与命令与实际一致。",
+      "expectedOutput": [
+        "AGENTS.md 包含项目定位、目录职责表、命令指针、高风险区域与校验路径，且内容与实际仓库一致。"
+      ],
+      "expectedArtifact": "AGENTS.md",
+      "aiFixPrompt": "/better-loop fix this issue\n\n在项目根创建 AGENTS.md（80-150 行），包含：项目定位（Vue 3 + Vite 园区管理前端）、目录职责表（src/views 按业务域、src/mock 数据源、src/api 与 src/stores 为空占位、生成物文件标注）、命令指针（dev/build/preview）、高风险区域（Three.js 组件 ParkScene.vue、mock 数据源全量导入）与改动后校验路径。\n\n## Validation\n\n- AGENTS.md 存在且路径/命令与实际一致\n- 生成物文件（auto-imports.d.ts、components.d.ts）被标注为不可手编辑\n- agent 可据此定位 src/mock 与 src/views 各业务域",
+      "dimensionRefs": [
+        "task-understanding"
+      ]
+    },
+    {
+      "id": "no-validation-layers",
+      "title": "无独立校验层，改动后无快速反馈",
+      "severity": "High",
+      "reason": "package.json 仅有 dev/build/preview 脚本，无 test/lint/typecheck。类型检查仅嵌入 build（vue-tsc -b && vite build），非快速独立路径。src/ 内无测试文件，无 ESLint/Prettier 配置（Glob 0 命中）。agent 改动后唯一反馈来自完整构建，无法定位失败到文件、行或规则。预期结果：typecheck、lint、test 脚本可独立运行并返回可定位反馈；owner 为项目维护者；验证方式为各脚本独立成功。",
+      "expectedOutput": [
+        "typecheck、lint、test 脚本可独立运行，失败时返回可定位到文件、行或规则的反馈。"
+      ],
+      "expectedArtifact": "package.json scripts",
+      "aiFixPrompt": "/better-loop fix this issue\n\n在 package.json 添加独立脚本：typecheck（vue-tsc --noEmit）、lint（eslint --ext .ts,.vue）与 test（vitest），安装对应依赖与配置文件，确保各脚本可独立运行。\n\n## Validation\n\n- `npm run typecheck` 独立成功，输出文件/行级类型错误\n- `npm run lint` 独立运行并报告文件/规则\n- `npm run test` 存在并可运行",
+      "dimensionRefs": [
+        "change-validation"
+      ]
+    },
+    {
+      "id": "no-reproducible-setup",
+      "title": "运行时未锁定，无 setup/doctor 自诊断路径",
+      "severity": "Medium",
+      "reason": "package.json 无 engines/packageManager 字段，无 .nvmrc/.tool-versions。仅 dev/build/preview 脚本，无 setup/install/doctor/clean/reset。无 .env.example。TypeScript ~6.0.2 与 Vite ^8.1.1 为前沿版本，对 Node 运行时有隐含要求但未声明。agent 无法确定所需 Node 版本，setup 可能因版本不匹配失败且无自诊断路径。预期结果：运行时版本锁定 + 一命令 setup + doctor 健康检查；owner 为项目维护者；验证方式为干净环境复现。",
+      "expectedOutput": [
+        "运行时版本锁定，setup 与 doctor 脚本可从干净状态复现工作环境并自诊断。"
+      ],
+      "expectedArtifact": "Environment config",
+      "aiFixPrompt": "/better-loop fix this issue\n\n添加 .nvmrc 或 package.json engines 字段锁定 Node 版本，新增 setup（npm ci）与 doctor（检查 Node 版本匹配、依赖已安装、dev server 可启动）脚本。\n\n## Validation\n\n- `node --version` 与 .nvmrc/engines 一致\n- `npm run setup` 从干净状态安装依赖成功\n- `npm run doctor` 报告绿色健康状态",
+      "dimensionRefs": [
+        "controlled-execution"
+      ]
+    },
+    {
+      "id": "insufficient-learning-evidence",
+      "title": "学习回路证据不足，无法区分重复工作或维护漂移",
+      "severity": "Low",
+      "reason": "仅分析 2 个合格会话，0 个候选片段通过有用性门槛（1 个 selfAnalysis 丢弃、1 个 lowSignal 丢弃）。生命周期覆盖检测为 insufficient-episodes，模式检测与捕获均不可评估。无两个可比观察窗口，无法判断重复工作、维护漂移或改进效果。预期结果：更多有界任务片段后复核产生 clean 或 supported match 结论；owner 为 Harness 操作者；验证方式为覆盖至少 2 个可比片段的复核。",
+      "expectedOutput": [
+        "学习捕获复核覆盖至少 2 个可比任务片段，产生 clean 或 supported match 结论。"
+      ],
+      "expectedArtifact": "Learning Capture review",
+      "aiFixPrompt": "/better-loop fix this issue\n\n在更多有界任务片段完成后重新运行学习捕获复核，确保每个会话保留规范化的目标、改动、校验与结果事件，使覆盖检测可区分 clean/gap/needs-evidence。不创建 Memory、Skill 或 Hook，只完成证据复核。\n\n## Validation\n\n- 复核覆盖至少 2 个可比任务片段\n- 学习捕获状态从 N/A 变为 clean 或 supported match",
+      "dimensionRefs": [
+        "learning-capture"
+      ]
+    }
+  ]
+}
