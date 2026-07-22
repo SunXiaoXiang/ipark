@@ -7,11 +7,31 @@
 
     <el-card>
       <div class="filter-bar">
-        <el-input v-model="searchText" placeholder="搜索合同编号/租户" clearable style="width: 240px" :prefix-icon="Search" />
-        <el-select v-model="filterStatus" placeholder="合同状态" clearable style="width: 130px">
-          <el-option label="履行中" value="active" />
-          <el-option label="即将到期" value="expiring" />
-          <el-option label="已到期" value="expired" />
+        <el-input
+          v-model="searchText"
+          placeholder="搜索合同编号/租户"
+          clearable
+          style="width: 240px"
+          :prefix-icon="Search"
+        />
+        <el-select
+          v-model="filterStatus"
+          placeholder="合同状态"
+          clearable
+          style="width: 130px"
+        >
+          <el-option
+            label="履行中"
+            value="active"
+          />
+          <el-option
+            label="即将到期"
+            value="expiring"
+          />
+          <el-option
+            label="已到期"
+            value="expired"
+          />
         </el-select>
       </div>
 
@@ -25,29 +45,88 @@
         class="expire-alert"
       />
 
-      <el-table :data="filteredContracts" stripe>
-        <el-table-column prop="id" label="合同编号" width="140" />
-        <el-table-column prop="tenant" label="租户" min-width="170" />
-        <el-table-column prop="rooms" label="租赁房间" width="120" />
-        <el-table-column prop="startDate" label="起始日期" width="110" />
-        <el-table-column prop="endDate" label="到期日期" width="110" />
-        <el-table-column label="月租金 (元)" width="120" align="right">
-          <template #default="{ row }">{{ row.monthlyRent.toLocaleString() }}</template>
-        </el-table-column>
-        <el-table-column label="递增率" width="80" align="center">
-          <template #default="{ row }">{{ row.incrementRate }}%</template>
-        </el-table-column>
-        <el-table-column label="状态" width="110" align="center">
+      <el-table
+        :data="filteredContracts"
+        stripe
+      >
+        <el-table-column
+          prop="id"
+          label="合同编号"
+          width="140"
+        />
+        <el-table-column
+          prop="tenant"
+          label="租户"
+          min-width="170"
+        />
+        <el-table-column
+          prop="rooms"
+          label="租赁房间"
+          width="120"
+        />
+        <el-table-column
+          prop="startDate"
+          label="起始日期"
+          width="110"
+        />
+        <el-table-column
+          prop="endDate"
+          label="到期日期"
+          width="110"
+        />
+        <el-table-column
+          label="月租金 (元)"
+          width="120"
+          align="right"
+        >
           <template #default="{ row }">
-            <el-tag :type="contractStatusMap[row.status]" size="small">
+            {{ row.monthlyRent.toLocaleString() }}
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="递增率"
+          width="80"
+          align="center"
+        >
+          <template #default="{ row }">
+            {{ row.incrementRate }}%
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="状态"
+          width="110"
+          align="center"
+        >
+          <template #default="{ row }">
+            <el-tag
+              :type="contractStatusMap[row.status]"
+              size="small"
+            >
               {{ contractLabel[row.status] }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="120" align="center" fixed="right">
+        <el-table-column
+          label="操作"
+          width="120"
+          align="center"
+          fixed="right"
+        >
           <template #default>
-            <el-button type="primary" link size="small">查看</el-button>
-            <el-button type="warning" link size="small">续签</el-button>
+            <el-button
+              type="primary"
+              link
+              size="small"
+            >
+              查看
+            </el-button>
+            <el-button
+              type="warning"
+              link
+              size="small"
+            >
+              续签
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
