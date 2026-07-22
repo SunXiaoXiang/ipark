@@ -1,24 +1,41 @@
 <template>
   <header class="header">
     <div class="header-left">
-      <el-icon class="collapse-btn" @click="$emit('toggle-sidebar')">
+      <el-icon
+        class="collapse-btn"
+        @click="$emit('toggle-sidebar')"
+      >
         <Fold v-if="!collapsed" />
         <Expand v-else />
       </el-icon>
       <el-breadcrumb separator="/">
-        <el-breadcrumb-item :to="{ path: '/dashboard' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item v-for="item in breadcrumbs" :key="item.path">
+        <el-breadcrumb-item :to="{ path: '/dashboard' }">
+          首页
+        </el-breadcrumb-item>
+        <el-breadcrumb-item
+          v-for="item in breadcrumbs"
+          :key="item.path"
+        >
           {{ item.title }}
         </el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <div class="header-right">
-      <el-badge :value="3" :max="99" class="notification-badge">
-        <el-icon class="header-icon"><Bell /></el-icon>
+      <el-badge
+        :value="3"
+        :max="99"
+        class="notification-badge"
+      >
+        <el-icon class="header-icon">
+          <Bell />
+        </el-icon>
       </el-badge>
       <el-dropdown trigger="click">
         <div class="user-info">
-          <el-avatar :size="32" src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" />
+          <el-avatar
+            :size="32"
+            src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin"
+          />
           <span class="user-name">管理员</span>
           <el-icon><ArrowDown /></el-icon>
         </div>
@@ -26,7 +43,9 @@
           <el-dropdown-menu>
             <el-dropdown-item>个人中心</el-dropdown-item>
             <el-dropdown-item>系统设置</el-dropdown-item>
-            <el-dropdown-item divided>退出登录</el-dropdown-item>
+            <el-dropdown-item divided>
+              退出登录
+            </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>

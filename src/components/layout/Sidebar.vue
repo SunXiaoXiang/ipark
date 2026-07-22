@@ -1,8 +1,18 @@
 <template>
-  <aside class="sidebar" :class="{ collapsed }">
+  <aside
+    class="sidebar"
+    :class="{ collapsed }"
+  >
     <div class="logo">
-      <img src="@/assets/logo.svg" alt="iPark" class="logo-img" />
-      <span v-show="!collapsed" class="logo-text">iPark</span>
+      <img
+        src="@/assets/logo.svg"
+        alt="iPark"
+        class="logo-img"
+      >
+      <span
+        v-show="!collapsed"
+        class="logo-text"
+      >iPark</span>
     </div>
     <el-scrollbar>
       <el-menu
@@ -16,7 +26,9 @@
       >
         <el-menu-item index="/dashboard">
           <el-icon><Odometer /></el-icon>
-          <template #title>工作台</template>
+          <template #title>
+            工作台
+          </template>
         </el-menu-item>
 
         <el-sub-menu index="/asset">
@@ -24,8 +36,12 @@
             <el-icon><OfficeBuilding /></el-icon>
             <span>资产管理</span>
           </template>
-          <el-menu-item index="/asset/overview">资产总览</el-menu-item>
-          <el-menu-item index="/asset/rooms">房间管理</el-menu-item>
+          <el-menu-item index="/asset/overview">
+            资产总览
+          </el-menu-item>
+          <el-menu-item index="/asset/rooms">
+            房间管理
+          </el-menu-item>
         </el-sub-menu>
 
         <el-sub-menu index="/lease">
@@ -33,9 +49,15 @@
             <el-icon><Document /></el-icon>
             <span>租赁管理</span>
           </template>
-          <el-menu-item index="/lease/tenants">租户管理</el-menu-item>
-          <el-menu-item index="/lease/contracts">合同管理</el-menu-item>
-          <el-menu-item index="/lease/bills">账单管理</el-menu-item>
+          <el-menu-item index="/lease/tenants">
+            租户管理
+          </el-menu-item>
+          <el-menu-item index="/lease/contracts">
+            合同管理
+          </el-menu-item>
+          <el-menu-item index="/lease/bills">
+            账单管理
+          </el-menu-item>
         </el-sub-menu>
 
         <el-sub-menu index="/property">
@@ -43,9 +65,15 @@
             <el-icon><SetUp /></el-icon>
             <span>物业运营</span>
           </template>
-          <el-menu-item index="/property/workorders">工单管理</el-menu-item>
-          <el-menu-item index="/property/inspection">设备巡检</el-menu-item>
-          <el-menu-item index="/property/energy">能耗管理</el-menu-item>
+          <el-menu-item index="/property/workorders">
+            工单管理
+          </el-menu-item>
+          <el-menu-item index="/property/inspection">
+            设备巡检
+          </el-menu-item>
+          <el-menu-item index="/property/energy">
+            能耗管理
+          </el-menu-item>
         </el-sub-menu>
 
         <el-sub-menu index="/access">
@@ -53,9 +81,15 @@
             <el-icon><Lock /></el-icon>
             <span>智慧通行</span>
           </template>
-          <el-menu-item index="/access/guard">门禁管理</el-menu-item>
-          <el-menu-item index="/access/visitors">访客管理</el-menu-item>
-          <el-menu-item index="/access/parking">停车管理</el-menu-item>
+          <el-menu-item index="/access/guard">
+            门禁管理
+          </el-menu-item>
+          <el-menu-item index="/access/visitors">
+            访客管理
+          </el-menu-item>
+          <el-menu-item index="/access/parking">
+            停车管理
+          </el-menu-item>
         </el-sub-menu>
 
         <el-sub-menu index="/service">
@@ -63,9 +97,15 @@
             <el-icon><Service /></el-icon>
             <span>企业服务</span>
           </template>
-          <el-menu-item index="/service/meeting">会议室预约</el-menu-item>
-          <el-menu-item index="/service/directory">企业通讯录</el-menu-item>
-          <el-menu-item index="/service/requests">服务工单</el-menu-item>
+          <el-menu-item index="/service/meeting">
+            会议室预约
+          </el-menu-item>
+          <el-menu-item index="/service/directory">
+            企业通讯录
+          </el-menu-item>
+          <el-menu-item index="/service/requests">
+            服务工单
+          </el-menu-item>
         </el-sub-menu>
 
         <el-sub-menu index="/investment">
@@ -73,13 +113,27 @@
             <el-icon><Promotion /></el-icon>
             <span>招商引进</span>
           </template>
-          <el-menu-item index="/investment/leads">招商线索</el-menu-item>
-          <el-menu-item index="/investment/customers">客户管理</el-menu-item>
-          <el-menu-item index="/investment/projects">招商项目</el-menu-item>
-          <el-menu-item index="/investment/agency">招商代办</el-menu-item>
-          <el-menu-item index="/investment/settlement">项目入驻</el-menu-item>
-          <el-menu-item index="/investment/decoration">装修审批</el-menu-item>
-          <el-menu-item index="/investment/tax">税收管理</el-menu-item>
+          <el-menu-item index="/investment/leads">
+            招商线索
+          </el-menu-item>
+          <el-menu-item index="/investment/customers">
+            客户管理
+          </el-menu-item>
+          <el-menu-item index="/investment/projects">
+            招商项目
+          </el-menu-item>
+          <el-menu-item index="/investment/agency">
+            招商代办
+          </el-menu-item>
+          <el-menu-item index="/investment/settlement">
+            项目入驻
+          </el-menu-item>
+          <el-menu-item index="/investment/decoration">
+            装修审批
+          </el-menu-item>
+          <el-menu-item index="/investment/tax">
+            税收管理
+          </el-menu-item>
         </el-sub-menu>
 
         <el-sub-menu index="/space">
@@ -87,8 +141,12 @@
             <el-icon><Place /></el-icon>
             <span>空间管理</span>
           </template>
-          <el-menu-item index="/space/list">空间管理</el-menu-item>
-          <el-menu-item index="/space/visualization">3D 可视化</el-menu-item>
+          <el-menu-item index="/space/list">
+            空间管理
+          </el-menu-item>
+          <el-menu-item index="/space/visualization">
+            3D 可视化
+          </el-menu-item>
         </el-sub-menu>
       </el-menu>
     </el-scrollbar>

@@ -1,11 +1,20 @@
 <template>
   <div class="app-layout">
     <Sidebar :collapsed="collapsed" />
-    <div class="main-area" :class="{ collapsed }">
-      <Header :collapsed="collapsed" @toggle-sidebar="collapsed = !collapsed" />
+    <div
+      class="main-area"
+      :class="{ collapsed }"
+    >
+      <Header
+        :collapsed="collapsed"
+        @toggle-sidebar="collapsed = !collapsed"
+      />
       <main class="main-content">
         <router-view v-slot="{ Component }">
-          <transition name="fade" mode="out-in">
+          <transition
+            name="fade"
+            mode="out-in"
+          >
             <component :is="Component" />
           </transition>
         </router-view>
