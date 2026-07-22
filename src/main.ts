@@ -8,6 +8,9 @@ import App from './App.vue'
 import router from './router'
 import './styles/index.scss'
 
+// CI guardrail verification: unused `any` variable triggers lint failure
+const unusedAnyVar: any = 'this should fail'
+
 const app = createApp(App)
 
 // Register all Element Plus icons
