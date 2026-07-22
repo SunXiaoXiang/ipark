@@ -1,5 +1,8 @@
 <template>
-  <div ref="containerRef" class="three-container" />
+  <div
+    ref="containerRef"
+    class="three-container"
+  />
 </template>
 
 <script setup lang="ts">
@@ -364,10 +367,10 @@ function onResize() {
   renderer.setSize(width, height)
 }
 
-let time = 0
+let _time = 0
 function animate() {
   animationId = requestAnimationFrame(animate)
-  time += 0.016
+  _time += 0.016
   controls.update()
 
   // 爆炸图缓动
