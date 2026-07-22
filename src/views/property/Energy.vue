@@ -6,37 +6,67 @@
     </div>
 
     <!-- Summary Cards -->
-    <el-row :gutter="16" class="stats-row">
+    <el-row
+      :gutter="16"
+      class="stats-row"
+    >
       <el-col :span="8">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #fffbeb">
-            <el-icon color="#f59e0b"><Lightning /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #fffbeb"
+          >
+            <el-icon color="#f59e0b">
+              <Lightning />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ energyData.summary.electricityTotal.toLocaleString() }} kWh</div>
-            <div class="stat-label">本月用电 · 费用 ¥{{ energyData.summary.electricityCost.toLocaleString() }}</div>
+            <div class="stat-value">
+              {{ energyData.summary.electricityTotal.toLocaleString() }} kWh
+            </div>
+            <div class="stat-label">
+              本月用电 · 费用 ¥{{ energyData.summary.electricityCost.toLocaleString() }}
+            </div>
           </div>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #eff6ff">
-            <el-icon color="#2563eb"><ColdDrink /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #eff6ff"
+          >
+            <el-icon color="#2563eb">
+              <ColdDrink />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ energyData.summary.waterTotal.toLocaleString() }} m³</div>
-            <div class="stat-label">本月用水 · 费用 ¥{{ energyData.summary.waterCost.toLocaleString() }}</div>
+            <div class="stat-value">
+              {{ energyData.summary.waterTotal.toLocaleString() }} m³
+            </div>
+            <div class="stat-label">
+              本月用水 · 费用 ¥{{ energyData.summary.waterCost.toLocaleString() }}
+            </div>
           </div>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #fef2f2">
-            <el-icon color="#ef4444"><Sunrise /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #fef2f2"
+          >
+            <el-icon color="#ef4444">
+              <Sunrise />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ energyData.summary.gasTotal.toLocaleString() }} m³</div>
-            <div class="stat-label">本月用气 · 费用 ¥{{ energyData.summary.gasCost.toLocaleString() }}</div>
+            <div class="stat-value">
+              {{ energyData.summary.gasTotal.toLocaleString() }} m³
+            </div>
+            <div class="stat-label">
+              本月用气 · 费用 ¥{{ energyData.summary.gasCost.toLocaleString() }}
+            </div>
           </div>
         </div>
       </el-col>
@@ -46,8 +76,13 @@
     <el-row :gutter="16">
       <el-col :span="24">
         <el-card>
-          <template #header><span class="card-title">月度能耗趋势</span></template>
-          <div ref="chartRef" class="chart-container"></div>
+          <template #header>
+            <span class="card-title">月度能耗趋势</span>
+          </template>
+          <div
+            ref="chartRef"
+            class="chart-container"
+          />
         </el-card>
       </el-col>
     </el-row>
