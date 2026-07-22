@@ -1,28 +1,50 @@
 <template>
   <div class="page-container dashboard">
     <!-- Stats Cards -->
-    <el-row :gutter="16" class="stats-row">
-      <el-col :span="6" v-for="stat in statCards" :key="stat.label">
+    <el-row
+      :gutter="16"
+      class="stats-row"
+    >
+      <el-col
+        v-for="stat in statCards"
+        :key="stat.label"
+        :span="6"
+      >
         <div class="stat-card">
-          <div class="stat-icon" :style="{ backgroundColor: stat.bgColor }">
-            <el-icon :color="stat.color"><component :is="stat.icon" /></el-icon>
+          <div
+            class="stat-icon"
+            :style="{ backgroundColor: stat.bgColor }"
+          >
+            <el-icon :color="stat.color">
+              <component :is="stat.icon" />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ stat.value }}</div>
-            <div class="stat-label">{{ stat.label }}</div>
+            <div class="stat-value">
+              {{ stat.value }}
+            </div>
+            <div class="stat-label">
+              {{ stat.label }}
+            </div>
           </div>
         </div>
       </el-col>
     </el-row>
 
     <!-- Charts Row -->
-    <el-row :gutter="16" class="charts-row">
+    <el-row
+      :gutter="16"
+      class="charts-row"
+    >
       <el-col :span="12">
         <el-card>
           <template #header>
             <span class="card-title">入驻率趋势</span>
           </template>
-          <div ref="trendChartRef" class="chart-container"></div>
+          <div
+            ref="trendChartRef"
+            class="chart-container"
+          />
         </el-card>
       </el-col>
       <el-col :span="12">
@@ -30,19 +52,28 @@
           <template #header>
             <span class="card-title">收入构成</span>
           </template>
-          <div ref="pieChartRef" class="chart-container"></div>
+          <div
+            ref="pieChartRef"
+            class="chart-container"
+          />
         </el-card>
       </el-col>
     </el-row>
 
     <!-- Bottom Row -->
-    <el-row :gutter="16" class="bottom-row">
+    <el-row
+      :gutter="16"
+      class="bottom-row"
+    >
       <el-col :span="8">
         <el-card>
           <template #header>
             <span class="card-title">工单统计</span>
           </template>
-          <div ref="barChartRef" class="chart-container-sm"></div>
+          <div
+            ref="barChartRef"
+            class="chart-container-sm"
+          />
         </el-card>
       </el-col>
       <el-col :span="8">
@@ -51,8 +82,16 @@
             <span class="card-title">待办事项</span>
           </template>
           <div class="todo-list">
-            <div v-for="item in todos" :key="item.id" class="todo-item">
-              <el-tag :type="getPriorityType(item.priority)" size="small" effect="light">
+            <div
+              v-for="item in todos"
+              :key="item.id"
+              class="todo-item"
+            >
+              <el-tag
+                :type="getPriorityType(item.priority)"
+                size="small"
+                effect="light"
+              >
                 {{ item.type }}
               </el-tag>
               <span class="todo-title">{{ item.title }}</span>
@@ -67,8 +106,16 @@
             <span class="card-title">最新公告</span>
           </template>
           <div class="announcement-list">
-            <div v-for="item in announcementList" :key="item.id" class="announcement-item">
-              <el-tag size="small" :type="item.tag === '重要' ? 'danger' : 'info'" effect="plain">
+            <div
+              v-for="item in announcementList"
+              :key="item.id"
+              class="announcement-item"
+            >
+              <el-tag
+                size="small"
+                :type="item.tag === '重要' ? 'danger' : 'info'"
+                effect="plain"
+              >
                 {{ item.tag }}
               </el-tag>
               <span class="announcement-title">{{ item.title }}</span>
