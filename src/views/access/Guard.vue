@@ -9,16 +9,25 @@
       <!-- Guard Points -->
       <el-col :span="10">
         <el-card>
-          <template #header><span class="card-title">门禁点</span></template>
+          <template #header>
+            <span class="card-title">门禁点</span>
+          </template>
           <div class="guard-list">
-            <div v-for="point in guardPoints" :key="point.id" class="guard-item">
+            <div
+              v-for="point in guardPoints"
+              :key="point.id"
+              class="guard-item"
+            >
               <div class="guard-info">
                 <span class="guard-name">{{ point.name }}</span>
                 <span class="guard-meta">{{ point.location }} · {{ point.type }}</span>
               </div>
               <div class="guard-right">
                 <span class="guard-pass">今日 {{ point.todayPass }} 次</span>
-                <el-tag :type="point.status === 'online' ? 'success' : 'danger'" size="small">
+                <el-tag
+                  :type="point.status === 'online' ? 'success' : 'danger'"
+                  size="small"
+                >
                   {{ point.status === 'online' ? '在线' : '离线' }}
                 </el-tag>
               </div>
@@ -30,20 +39,54 @@
       <!-- Pass Records -->
       <el-col :span="14">
         <el-card>
-          <template #header><span class="card-title">最新通行记录</span></template>
-          <el-table :data="passRecords" stripe size="small">
-            <el-table-column prop="name" label="姓名" width="110" />
-            <el-table-column prop="company" label="企业" min-width="130" />
-            <el-table-column prop="location" label="门禁点" width="110" />
-            <el-table-column label="方向" width="70" align="center">
+          <template #header>
+            <span class="card-title">最新通行记录</span>
+          </template>
+          <el-table
+            :data="passRecords"
+            stripe
+            size="small"
+          >
+            <el-table-column
+              prop="name"
+              label="姓名"
+              width="110"
+            />
+            <el-table-column
+              prop="company"
+              label="企业"
+              min-width="130"
+            />
+            <el-table-column
+              prop="location"
+              label="门禁点"
+              width="110"
+            />
+            <el-table-column
+              label="方向"
+              width="70"
+              align="center"
+            >
               <template #default="{ row }">
-                <el-tag :type="row.direction === 'in' ? 'success' : 'info'" size="small" effect="plain">
+                <el-tag
+                  :type="row.direction === 'in' ? 'success' : 'info'"
+                  size="small"
+                  effect="plain"
+                >
                   {{ row.direction === 'in' ? '进入' : '离开' }}
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="method" label="方式" width="90" />
-            <el-table-column prop="time" label="时间" width="150" />
+            <el-table-column
+              prop="method"
+              label="方式"
+              width="90"
+            />
+            <el-table-column
+              prop="time"
+              label="时间"
+              width="150"
+            />
           </el-table>
         </el-card>
       </el-col>
