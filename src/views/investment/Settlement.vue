@@ -6,17 +6,35 @@
     </div>
 
     <div class="settlement-list">
-      <el-card v-for="item in settlements" :key="item.id" class="settlement-card">
+      <el-card
+        v-for="item in settlements"
+        :key="item.id"
+        class="settlement-card"
+      >
         <div class="settlement-header">
           <div class="settlement-info">
             <h3>{{ item.project }}</h3>
             <p>{{ item.company }} · {{ item.building }} · {{ item.area }} m²</p>
           </div>
-          <el-tag :type="settleStatusMap[item.status]" size="default">{{ settleStatusLabel[item.status] }}</el-tag>
+          <el-tag
+            :type="settleStatusMap[item.status]"
+            size="default"
+          >
+            {{ settleStatusLabel[item.status] }}
+          </el-tag>
         </div>
 
-        <el-steps :active="getActiveStep(item)" finish-status="success" align-center class="settlement-steps">
-          <el-step v-for="step in item.steps" :key="step.name" :title="step.name" />
+        <el-steps
+          :active="getActiveStep(item)"
+          finish-status="success"
+          align-center
+          class="settlement-steps"
+        >
+          <el-step
+            v-for="step in item.steps"
+            :key="step.name"
+            :title="step.name"
+          />
         </el-steps>
 
         <div class="settlement-meta">

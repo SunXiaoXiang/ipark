@@ -7,40 +7,135 @@
 
     <el-card>
       <div class="filter-bar">
-        <el-select v-model="filterStatus" placeholder="审批状态" clearable style="width: 130px">
-          <el-option label="待审批" value="pending" />
-          <el-option label="已批准" value="approved" />
-          <el-option label="施工中" value="in-progress" />
-          <el-option label="已完工" value="completed" />
-          <el-option label="已驳回" value="rejected" />
+        <el-select
+          v-model="filterStatus"
+          placeholder="审批状态"
+          clearable
+          style="width: 130px"
+        >
+          <el-option
+            label="待审批"
+            value="pending"
+          />
+          <el-option
+            label="已批准"
+            value="approved"
+          />
+          <el-option
+            label="施工中"
+            value="in-progress"
+          />
+          <el-option
+            label="已完工"
+            value="completed"
+          />
+          <el-option
+            label="已驳回"
+            value="rejected"
+          />
         </el-select>
-        <el-button type="primary" :icon="Plus" style="margin-left: auto">新增申请</el-button>
+        <el-button
+          type="primary"
+          :icon="Plus"
+          style="margin-left: auto"
+        >
+          新增申请
+        </el-button>
       </div>
 
-      <el-table :data="filteredApprovals" stripe>
-        <el-table-column prop="company" label="申请企业" min-width="160" />
-        <el-table-column label="位置" width="140">
-          <template #default="{ row }">{{ row.building }} {{ row.room }}</template>
-        </el-table-column>
-        <el-table-column label="面积" width="90" align="right">
-          <template #default="{ row }">{{ row.area }} m²</template>
-        </el-table-column>
-        <el-table-column prop="type" label="装修类型" width="100" />
-        <el-table-column prop="contractor" label="施工单位" width="130" />
-        <el-table-column label="计划工期" width="180">
-          <template #default="{ row }">{{ row.expectedStart }} ~ {{ row.expectedEnd }}</template>
-        </el-table-column>
-        <el-table-column prop="applyDate" label="申请日期" width="110" />
-        <el-table-column label="状态" width="90" align="center">
+      <el-table
+        :data="filteredApprovals"
+        stripe
+      >
+        <el-table-column
+          prop="company"
+          label="申请企业"
+          min-width="160"
+        />
+        <el-table-column
+          label="位置"
+          width="140"
+        >
           <template #default="{ row }">
-            <el-tag :type="decorStatusMap[row.status]" size="small">{{ decorStatusLabel[row.status] }}</el-tag>
+            {{ row.building }} {{ row.room }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="120" align="center" fixed="right">
+        <el-table-column
+          label="面积"
+          width="90"
+          align="right"
+        >
           <template #default="{ row }">
-            <el-button v-if="row.status === 'pending'" type="primary" link size="small">审批</el-button>
-            <el-button v-else-if="row.status === 'in-progress'" type="success" link size="small">验收</el-button>
-            <el-button type="info" link size="small">详情</el-button>
+            {{ row.area }} m²
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="type"
+          label="装修类型"
+          width="100"
+        />
+        <el-table-column
+          prop="contractor"
+          label="施工单位"
+          width="130"
+        />
+        <el-table-column
+          label="计划工期"
+          width="180"
+        >
+          <template #default="{ row }">
+            {{ row.expectedStart }} ~ {{ row.expectedEnd }}
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="applyDate"
+          label="申请日期"
+          width="110"
+        />
+        <el-table-column
+          label="状态"
+          width="90"
+          align="center"
+        >
+          <template #default="{ row }">
+            <el-tag
+              :type="decorStatusMap[row.status]"
+              size="small"
+            >
+              {{ decorStatusLabel[row.status] }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="操作"
+          width="120"
+          align="center"
+          fixed="right"
+        >
+          <template #default="{ row }">
+            <el-button
+              v-if="row.status === 'pending'"
+              type="primary"
+              link
+              size="small"
+            >
+              审批
+            </el-button>
+            <el-button
+              v-else-if="row.status === 'in-progress'"
+              type="success"
+              link
+              size="small"
+            >
+              验收
+            </el-button>
+            <el-button
+              type="info"
+              link
+              size="small"
+            >
+              详情
+            </el-button>
           </template>
         </el-table-column>
       </el-table>

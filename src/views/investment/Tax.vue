@@ -6,48 +6,87 @@
     </div>
 
     <!-- Stats -->
-    <el-row :gutter="16" class="stats-row">
+    <el-row
+      :gutter="16"
+      class="stats-row"
+    >
       <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #eff6ff">
-            <el-icon color="#2563eb"><Coin /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #eff6ff"
+          >
+            <el-icon color="#2563eb">
+              <Coin />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ taxSummary.totalTax2026 }}万</div>
-            <div class="stat-label">2026年累计税收</div>
+            <div class="stat-value">
+              {{ taxSummary.totalTax2026 }}万
+            </div>
+            <div class="stat-label">
+              2026年累计税收
+            </div>
           </div>
         </div>
       </el-col>
       <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #ecfdf5">
-            <el-icon color="#10b981"><TrendCharts /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #ecfdf5"
+          >
+            <el-icon color="#10b981">
+              <TrendCharts />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">+{{ taxSummary.growthRate }}%</div>
-            <div class="stat-label">同比增长</div>
+            <div class="stat-value">
+              +{{ taxSummary.growthRate }}%
+            </div>
+            <div class="stat-label">
+              同比增长
+            </div>
           </div>
         </div>
       </el-col>
       <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #f5f3ff">
-            <el-icon color="#8b5cf6"><OfficeBuilding /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #f5f3ff"
+          >
+            <el-icon color="#8b5cf6">
+              <OfficeBuilding />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ taxSummary.enterpriseCount }}</div>
-            <div class="stat-label">纳税企业数</div>
+            <div class="stat-value">
+              {{ taxSummary.enterpriseCount }}
+            </div>
+            <div class="stat-label">
+              纳税企业数
+            </div>
           </div>
         </div>
       </el-col>
       <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon" style="background-color: #fffbeb">
-            <el-icon color="#f59e0b"><DataAnalysis /></el-icon>
+          <div
+            class="stat-icon"
+            style="background-color: #fffbeb"
+          >
+            <el-icon color="#f59e0b">
+              <DataAnalysis />
+            </el-icon>
           </div>
           <div class="stat-info">
-            <div class="stat-value">{{ taxSummary.avgTaxPerEnterprise }}万</div>
-            <div class="stat-label">企业平均税收</div>
+            <div class="stat-value">
+              {{ taxSummary.avgTaxPerEnterprise }}万
+            </div>
+            <div class="stat-label">
+              企业平均税收
+            </div>
           </div>
         </div>
       </el-col>
@@ -57,25 +96,63 @@
       <!-- Chart -->
       <el-col :span="10">
         <el-card>
-          <template #header><span class="card-title">行业税收分布</span></template>
-          <div ref="pieChartRef" class="chart-container"></div>
+          <template #header>
+            <span class="card-title">行业税收分布</span>
+          </template>
+          <div
+            ref="pieChartRef"
+            class="chart-container"
+          />
         </el-card>
       </el-col>
 
       <!-- Table -->
       <el-col :span="14">
         <el-card>
-          <template #header><span class="card-title">税收明细（2026 Q2）</span></template>
-          <el-table :data="taxRecords" stripe size="small">
-            <el-table-column prop="company" label="企业" min-width="150" />
-            <el-table-column prop="industry" label="行业" width="80" />
-            <el-table-column prop="taxType" label="税种" width="100" />
-            <el-table-column label="金额(万)" width="90" align="right">
-              <template #default="{ row }">{{ row.amount }}</template>
-            </el-table-column>
-            <el-table-column label="状态" width="90" align="center">
+          <template #header>
+            <span class="card-title">税收明细（2026 Q2）</span>
+          </template>
+          <el-table
+            :data="taxRecords"
+            stripe
+            size="small"
+          >
+            <el-table-column
+              prop="company"
+              label="企业"
+              min-width="150"
+            />
+            <el-table-column
+              prop="industry"
+              label="行业"
+              width="80"
+            />
+            <el-table-column
+              prop="taxType"
+              label="税种"
+              width="100"
+            />
+            <el-table-column
+              label="金额(万)"
+              width="90"
+              align="right"
+            >
               <template #default="{ row }">
-                <el-tag :type="taxStatusMap[row.status]" size="small">{{ taxStatusLabel[row.status] }}</el-tag>
+                {{ row.amount }}
+              </template>
+            </el-table-column>
+            <el-table-column
+              label="状态"
+              width="90"
+              align="center"
+            >
+              <template #default="{ row }">
+                <el-tag
+                  :type="taxStatusMap[row.status]"
+                  size="small"
+                >
+                  {{ taxStatusLabel[row.status] }}
+                </el-tag>
               </template>
             </el-table-column>
           </el-table>
