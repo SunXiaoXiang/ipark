@@ -1,11 +1,22 @@
 <template>
   <div class="page-container">
     <!-- 统计卡片 -->
-    <el-row :gutter="16" class="mb-16">
-      <el-col :span="4" v-for="item in statCards" :key="item.label">
+    <el-row
+      :gutter="16"
+      class="mb-16"
+    >
+      <el-col
+        v-for="item in statCards"
+        :key="item.label"
+        :span="4"
+      >
         <div class="stat-card">
-          <div class="stat-value">{{ item.value }}</div>
-          <div class="stat-label">{{ item.label }}</div>
+          <div class="stat-value">
+            {{ item.value }}
+          </div>
+          <div class="stat-label">
+            {{ item.label }}
+          </div>
         </div>
       </el-col>
     </el-row>
@@ -19,8 +30,15 @@
               <span>空间结构树</span>
             </div>
           </template>
-          <el-input v-model="filterText" placeholder="搜索空间" class="mb-12" clearable>
-            <template #prefix><el-icon><Search /></el-icon></template>
+          <el-input
+            v-model="filterText"
+            placeholder="搜索空间"
+            class="mb-12"
+            clearable
+          >
+            <template #prefix>
+              <el-icon><Search /></el-icon>
+            </template>
           </el-input>
           <el-tree
             ref="treeRef"
@@ -34,7 +52,10 @@
           >
             <template #default="{ data }">
               <span class="tree-node">
-                <el-icon class="node-icon" :style="{ color: typeColor[data.type] }">
+                <el-icon
+                  class="node-icon"
+                  :style="{ color: typeColor[data.type] }"
+                >
                   <component :is="typeIcon[data.type]" />
                 </el-icon>
                 <span>{{ data.name }}</span>
@@ -50,13 +71,26 @@
           <template #header>
             <div class="card-header">
               <span>{{ selectedNode ? selectedNode.name : '空间详情' }}</span>
-              <el-tag v-if="selectedNode" size="small" type="info">{{ typeName[selectedNode.type] }}</el-tag>
+              <el-tag
+                v-if="selectedNode"
+                size="small"
+                type="info"
+              >
+                {{ typeName[selectedNode.type] }}
+              </el-tag>
             </div>
           </template>
           <div v-if="selectedNode">
-            <el-descriptions :column="2" border>
-              <el-descriptions-item label="空间名称">{{ selectedNode.name }}</el-descriptions-item>
-              <el-descriptions-item label="类型">{{ typeName[selectedNode.type] }}</el-descriptions-item>
+            <el-descriptions
+              :column="2"
+              border
+            >
+              <el-descriptions-item label="空间名称">
+                {{ selectedNode.name }}
+              </el-descriptions-item>
+              <el-descriptions-item label="类型">
+                {{ typeName[selectedNode.type] }}
+              </el-descriptions-item>
               <el-descriptions-item
                 v-for="(val, key) in selectedNode.meta"
                 :key="key"
@@ -67,40 +101,96 @@
             </el-descriptions>
 
             <!-- 子空间 -->
-            <div v-if="selectedNode.children?.length" class="mt-16">
-              <div class="section-title">下级空间</div>
+            <div
+              v-if="selectedNode.children?.length"
+              class="mt-16"
+            >
+              <div class="section-title">
+                下级空间
+              </div>
               <el-row :gutter="12">
-                <el-col :span="8" v-for="child in selectedNode.children" :key="child.id" class="mb-12">
-                  <div class="child-card" @click="handleNodeClick(child)">
-                    <el-icon :style="{ color: typeColor[child.type] }"><component :is="typeIcon[child.type]" /></el-icon>
+                <el-col
+                  v-for="child in selectedNode.children"
+                  :key="child.id"
+                  :span="8"
+                  class="mb-12"
+                >
+                  <div
+                    class="child-card"
+                    @click="handleNodeClick(child)"
+                  >
+                    <el-icon :style="{ color: typeColor[child.type] }">
+                      <component :is="typeIcon[child.type]" />
+                    </el-icon>
                     <span>{{ child.name }}</span>
                   </div>
                 </el-col>
               </el-row>
             </div>
           </div>
-          <el-empty v-else description="请在左侧选择一个空间节点" :image-size="80" />
+          <el-empty
+            v-else
+            description="请在左侧选择一个空间节点"
+            :image-size="80"
+          />
         </el-card>
 
         <!-- 设备列表 -->
-        <el-card shadow="never" class="mt-16">
+        <el-card
+          shadow="never"
+          class="mt-16"
+        >
           <template #header>
             <div class="card-header">
               <span>空间内设备</span>
-              <el-tag size="small">{{ devices.length }} 台</el-tag>
+              <el-tag size="small">
+                {{ devices.length }} 台
+              </el-tag>
             </div>
           </template>
-          <el-table :data="devices" stripe>
-            <el-table-column prop="id" label="设备编号" width="100" />
-            <el-table-column prop="name" label="设备名称" min-width="140" />
-            <el-table-column prop="type" label="类型" width="100" />
-            <el-table-column prop="location" label="位置" width="100" />
-            <el-table-column prop="status" label="状态" width="90">
+          <el-table
+            :data="devices"
+            stripe
+          >
+            <el-table-column
+              prop="id"
+              label="设备编号"
+              width="100"
+            />
+            <el-table-column
+              prop="name"
+              label="设备名称"
+              min-width="140"
+            />
+            <el-table-column
+              prop="type"
+              label="类型"
+              width="100"
+            />
+            <el-table-column
+              prop="location"
+              label="位置"
+              width="100"
+            />
+            <el-table-column
+              prop="status"
+              label="状态"
+              width="90"
+            >
               <template #default="{ row }">
-                <el-tag :type="deviceStatusType[row.status]" size="small">{{ deviceStatusText[row.status] }}</el-tag>
+                <el-tag
+                  :type="deviceStatusType[row.status]"
+                  size="small"
+                >
+                  {{ deviceStatusText[row.status] }}
+                </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="lastCheck" label="最近巡检" width="110" />
+            <el-table-column
+              prop="lastCheck"
+              label="最近巡检"
+              width="110"
+            />
           </el-table>
         </el-card>
       </el-col>
@@ -121,7 +211,7 @@ watch(filterText, (val) => {
   treeRef.value?.filter(val)
 })
 
-const filterNode = (value: string, data: Record<string, any>) => {
+const filterNode = (value: string, data: { name?: string }) => {
   if (!value) return true
   return String(data.name).includes(value)
 }

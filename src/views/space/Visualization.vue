@@ -3,15 +3,26 @@
     <el-row :gutter="16">
       <!-- 3D 场景 -->
       <el-col :span="18">
-        <el-card shadow="never" class="scene-card">
+        <el-card
+          shadow="never"
+          class="scene-card"
+        >
           <template #header>
             <div class="card-header">
               <span>园区 3D 数字孪生</span>
               <div class="layer-switches">
-                <el-checkbox v-model="layers.people">人员</el-checkbox>
-                <el-checkbox v-model="layers.cars">车辆</el-checkbox>
-                <el-checkbox v-model="layers.flow">动线</el-checkbox>
-                <el-checkbox v-model="layers.devices">设备</el-checkbox>
+                <el-checkbox v-model="layers.people">
+                  人员
+                </el-checkbox>
+                <el-checkbox v-model="layers.cars">
+                  车辆
+                </el-checkbox>
+                <el-checkbox v-model="layers.flow">
+                  动线
+                </el-checkbox>
+                <el-checkbox v-model="layers.devices">
+                  设备
+                </el-checkbox>
               </div>
             </div>
           </template>
@@ -30,12 +41,21 @@
             <div class="view-controls">
               <div class="control-row">
                 <span class="control-label">楼层爆炸</span>
-                <el-slider v-model="explodePercent" :min="0" :max="100" :show-tooltip="false" class="control-slider" />
+                <el-slider
+                  v-model="explodePercent"
+                  :min="0"
+                  :max="100"
+                  :show-tooltip="false"
+                  class="control-slider"
+                />
                 <span class="control-value">{{ explodePercent }}%</span>
               </div>
               <div class="control-row">
                 <span class="control-label">剖切</span>
-                <el-switch v-model="sectionEnabled" size="small" />
+                <el-switch
+                  v-model="sectionEnabled"
+                  size="small"
+                />
                 <el-slider
                   v-model="sectionPos"
                   :min="-40"
@@ -48,20 +68,55 @@
             </div>
             <!-- 图例 -->
             <div class="legend">
-              <div class="legend-item"><span class="dot" style="background:#38bdf8" />人员</div>
-              <div class="legend-item"><span class="dot" style="background:#f97316" />车辆</div>
-              <div class="legend-item"><span class="dot" style="background:#ef4444" />设备</div>
-              <div class="legend-item"><span class="dot" style="background:#2563eb" />动线</div>
+              <div class="legend-item">
+                <span
+                  class="dot"
+                  style="background:#38bdf8"
+                />人员
+              </div>
+              <div class="legend-item">
+                <span
+                  class="dot"
+                  style="background:#f97316"
+                />车辆
+              </div>
+              <div class="legend-item">
+                <span
+                  class="dot"
+                  style="background:#ef4444"
+                />设备
+              </div>
+              <div class="legend-item">
+                <span
+                  class="dot"
+                  style="background:#2563eb"
+                />动线
+              </div>
             </div>
             <!-- 选中信息 -->
             <transition name="el-fade-in">
-              <div v-if="selectedInfo" class="selected-panel">
+              <div
+                v-if="selectedInfo"
+                class="selected-panel"
+              >
                 <div class="selected-title">
-                  <el-tag size="small" :type="selectTagType">{{ selectedInfo.typeName }}</el-tag>
+                  <el-tag
+                    size="small"
+                    :type="selectTagType"
+                  >
+                    {{ selectedInfo.typeName }}
+                  </el-tag>
                   <span>{{ selectedInfo.name }}</span>
-                  <el-icon class="close-btn" @click="selectedInfo = null"><Close /></el-icon>
+                  <el-icon
+                    class="close-btn"
+                    @click="selectedInfo = null"
+                  >
+                    <Close />
+                  </el-icon>
                 </div>
-                <div class="selected-desc">{{ selectedInfo.desc }}</div>
+                <div class="selected-desc">
+                  {{ selectedInfo.desc }}
+                </div>
               </div>
             </transition>
           </div>
@@ -72,42 +127,73 @@
       <el-col :span="6">
         <!-- 实时数据 -->
         <el-card shadow="never">
-          <template #header><span>实时态势</span></template>
+          <template #header>
+            <span>实时态势</span>
+          </template>
           <div class="live-stats">
             <div class="live-item">
-              <el-icon color="#38bdf8"><User /></el-icon>
+              <el-icon color="#38bdf8">
+                <User />
+              </el-icon>
               <div>
-                <div class="live-value">{{ spaceStats.onlinePeople }}</div>
-                <div class="live-label">在场人员</div>
+                <div class="live-value">
+                  {{ spaceStats.onlinePeople }}
+                </div>
+                <div class="live-label">
+                  在场人员
+                </div>
               </div>
             </div>
             <div class="live-item">
-              <el-icon color="#f97316"><Van /></el-icon>
+              <el-icon color="#f97316">
+                <Van />
+              </el-icon>
               <div>
-                <div class="live-value">{{ spaceStats.parkedCars }}</div>
-                <div class="live-label">停放车辆</div>
+                <div class="live-value">
+                  {{ spaceStats.parkedCars }}
+                </div>
+                <div class="live-label">
+                  停放车辆
+                </div>
               </div>
             </div>
             <div class="live-item">
-              <el-icon color="#ef4444"><Monitor /></el-icon>
+              <el-icon color="#ef4444">
+                <Monitor />
+              </el-icon>
               <div>
-                <div class="live-value">{{ spaceStats.devices }}</div>
-                <div class="live-label">接入设备</div>
+                <div class="live-value">
+                  {{ spaceStats.devices }}
+                </div>
+                <div class="live-label">
+                  接入设备
+                </div>
               </div>
             </div>
             <div class="live-item">
-              <el-icon color="#10b981"><OfficeBuilding /></el-icon>
+              <el-icon color="#10b981">
+                <OfficeBuilding />
+              </el-icon>
               <div>
-                <div class="live-value">{{ spaceStats.buildings }}</div>
-                <div class="live-label">楼栋总数</div>
+                <div class="live-value">
+                  {{ spaceStats.buildings }}
+                </div>
+                <div class="live-label">
+                  楼栋总数
+                </div>
               </div>
             </div>
           </div>
         </el-card>
 
         <!-- 楼栋列表 -->
-        <el-card shadow="never" class="mt-16">
-          <template #header><span>楼栋列表</span></template>
+        <el-card
+          shadow="never"
+          class="mt-16"
+        >
+          <template #header>
+            <span>楼栋列表</span>
+          </template>
           <div
             v-for="b in sceneConfig.buildings"
             :key="b.id"
@@ -115,20 +201,35 @@
             :class="{ active: selectedBuilding === b.id }"
             @click="toggleBuilding(b.id)"
           >
-            <span class="building-dot" :style="{ background: b.color }" />
+            <span
+              class="building-dot"
+              :style="{ background: b.color }"
+            />
             <div class="building-info">
-              <div class="building-name">{{ b.name }}</div>
-              <div class="building-meta">{{ b.floors }} 层</div>
+              <div class="building-name">
+                {{ b.name }}
+              </div>
+              <div class="building-meta">
+                {{ b.floors }} 层
+              </div>
             </div>
             <el-icon><ArrowRight /></el-icon>
           </div>
         </el-card>
 
         <!-- 空间利用率 -->
-        <el-card shadow="never" class="mt-16">
-          <template #header><span>空间利用率</span></template>
+        <el-card
+          shadow="never"
+          class="mt-16"
+        >
+          <template #header>
+            <span>空间利用率</span>
+          </template>
           <div class="usage-bar">
-            <div class="usage-fill" :style="{ width: usagePercent + '%' }" />
+            <div
+              class="usage-fill"
+              :style="{ width: usagePercent + '%' }"
+            />
           </div>
           <div class="usage-text">
             已用 {{ (spaceStats.usedArea / 10000).toFixed(1) }}万m² / 总计 {{ (spaceStats.totalArea / 10000).toFixed(1) }}万m²
@@ -163,8 +264,8 @@ const sectionPos = ref(0)
 const usagePercent = computed(() => Math.round((spaceStats.usedArea / spaceStats.totalArea) * 100))
 
 const selectTagType = computed(() => {
-  const map: Record<string, string> = { 楼栋: '', 人员: 'info', 车辆: 'warning', 设备: 'danger' }
-  return (map[selectedInfo.value?.typeName || ''] || 'success') as any
+  const map: Record<string, string> = { 楼栋: 'primary', 人员: 'info', 车辆: 'warning', 设备: 'danger' }
+  return (map[selectedInfo.value?.typeName || ''] || 'success') as 'primary' | 'success' | 'warning' | 'info' | 'danger'
 })
 
 const typeDesc: Record<string, string> = {
