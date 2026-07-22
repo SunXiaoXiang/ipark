@@ -368,6 +368,7 @@ function onResize() {
 }
 
 let _time = 0
+let firstFrameRendered = false
 function animate() {
   animationId = requestAnimationFrame(animate)
   _time += 0.016
@@ -396,6 +397,12 @@ function animate() {
   }
 
   renderer.render(scene, camera)
+
+  // 首帧渲染完成标记（供自动化冒烟检查 scripts/smoke-3d.mjs 断言）
+  if (!firstFrameRendered) {
+    firstFrameRendered = true
+    containerRef.value?.setAttribute('data-scene-ready', 'true')
+  }
 }
 
 // 图层显隐

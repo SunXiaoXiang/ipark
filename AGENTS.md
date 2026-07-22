@@ -85,6 +85,12 @@ Node >= 22，包管理器 npm。
 - `vite.config.ts` 通过 `additionalData` 将 `src/styles/variables.scss` 注入所有 SCSS 文件
 - 修改 `variables.scss` 中的变量名会影响全局样式，需全站回归
 
+## 协作规范
+
+- **禁止直推 main 分支**。所有变更必须通过 Pull Request 合入。
+- main 分支已启用分支保护，CI 四项校验（typecheck / lint / test / build）为必需检查，全部通过后方可合并。
+- PR 提交前请在本地依次运行 `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`，确保 CI 绿灯。
+
 ## 改动后校验路径
 
 1. `npm run typecheck` — 确保类型检查通过
