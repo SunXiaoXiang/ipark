@@ -7,7 +7,8 @@
 import { readFileSync, existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { execSync } from 'child_process';
+import { spawn } from 'child_process';
+import http from 'http';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -117,32 +118,95 @@ if (!existsSync(nodeModulesPath)) {
   }
 }
 
-// ─── 3. Dev Server 可启动检查 ────────────────────────────────────────────────
-console.log(`\n${BOLD}[3/3] Dev Server 可启动性${RESET}`);
+// ─── 3. Dev Server 真实启动校验 ────────────────────────────────────────────────
+console.log(`\n${BOLD}[3/3] Dev Server 启动校验${RESET}`);
 
-// 检查 vite 是否可用
-try {
-  execSync('npx vite --version', { cwd: ROOT, stdio: 'pipe' });
-  ok('vite CLI 可执行');
-} catch {
-  fail('vite CLI 不可执行，请运行 npm run setup');
+const DEV_PORT = 5173;
+const DEV_TIMEOUT_MS = 30_000; // 30 秒超时
+const POLL_INTERVAL_MS = 500;
+
+/**
+ * 向指定端口发起 HTTP GET，返回是否收到 200
+ */
+function probePort(port) {
+  return new Promise((resolve) => {
+    const req = http.get(`http://localhost:${port}/`, { timeout: 2000 }, (res) => {
+      res.resume(); // 消费 response data
+      resolve(res.statusCode === 200);
+    });
+    req.on('error', () => resolve(false));
+    req.on('timeout', () => { req.destroy(); resolve(false); });
+  });
 }
 
-// 检查入口文件
-const entryFile = resolve(ROOT, 'index.html');
-if (existsSync(entryFile)) {
-  ok('index.html 入口文件存在');
-} else {
-  fail('缺少 index.html 入口文件');
+/**
+ * 等待端口就绪，超时返回 false
+ */
+async function waitForPort(port, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await probePort(port)) return true;
+    await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
+  }
+  return false;
 }
 
-// 检查 main.ts
-const mainTs = resolve(ROOT, 'src', 'main.ts');
-if (existsSync(mainTs)) {
-  ok('src/main.ts 存在');
-} else {
-  fail('缺少 src/main.ts');
+/**
+ * 清理子进程：先 SIGTERM，等 3 秒仍未退出则 SIGKILL
+ */
+function cleanupProcess(child) {
+  if (!child || child.exitCode !== null || child.killed) return;
+  return new Promise((done) => {
+    const killTimer = setTimeout(() => {
+      try { child.kill('SIGKILL'); } catch { /* noop */ }
+      done();
+    }, 3000);
+    child.once('exit', () => { clearTimeout(killTimer); done(); });
+    try { child.kill('SIGTERM'); } catch { clearTimeout(killTimer); done(); }
+  });
 }
+
+async function checkDevServer() {
+  // 启动 vite dev server（后台，不继承 stdio 以避免干扰输出）
+  const viteBin = resolve(ROOT, 'node_modules', '.bin', 'vite');
+  const child = spawn(
+    process.execPath,
+    [viteBin, '--port', String(DEV_PORT), '--strictPort'],
+    {
+      cwd: ROOT,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, NODE_ENV: 'development' },
+    }
+  );
+
+  let stderrBuf = '';
+  let stdoutBuf = '';
+  child.stderr?.on('data', (d) => { stderrBuf += d.toString(); });
+  child.stdout?.on('data', (d) => { stdoutBuf += d.toString(); });
+
+  try {
+    const ready = await waitForPort(DEV_PORT, DEV_TIMEOUT_MS);
+
+    if (ready) {
+      ok(`Dev Server 在 localhost:${DEV_PORT} 正常响应 HTTP 200`);
+    } else {
+      // 超时：打印 vite stderr 帮助定位问题
+      fail(`Dev Server 在 ${DEV_TIMEOUT_MS / 1000}s 内未就绪 (localhost:${DEV_PORT})`);
+      const errMsg = (stderrBuf || stdoutBuf).trim();
+      if (errMsg) {
+        console.log(`\n  ${RED}── vite stderr ──${RESET}`);
+        errMsg.split('\n').forEach((line) => console.log(`  ${RED}${line}${RESET}`));
+        console.log(`  ${RED}── end ──${RESET}\n`);
+      } else {
+        console.log(`  ${YELLOW}（vite 未产生 stderr 输出）${RESET}`);
+      }
+    }
+  } finally {
+    await cleanupProcess(child);
+  }
+}
+
+await checkDevServer();
 
 // ─── 汇总 ────────────────────────────────────────────────────────────────────
 console.log(`\n${'─'.repeat(40)}`);
