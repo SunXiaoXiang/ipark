@@ -13,6 +13,8 @@ dist-ssr
 *.local
 .husky/_
 
+.qoder/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
