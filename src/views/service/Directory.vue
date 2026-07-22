@@ -7,19 +7,58 @@
 
     <el-card>
       <div class="filter-bar">
-        <el-input v-model="searchText" placeholder="搜索企业名称/行业" clearable style="width: 240px" :prefix-icon="Search" />
+        <el-input
+          v-model="searchText"
+          placeholder="搜索企业名称/行业"
+          clearable
+          style="width: 240px"
+          :prefix-icon="Search"
+        />
       </div>
 
-      <el-table :data="filteredEnterprises" stripe>
-        <el-table-column prop="name" label="企业名称" min-width="200" />
-        <el-table-column prop="industry" label="行业" width="100" />
-        <el-table-column label="位置" width="120">
-          <template #default="{ row }">{{ row.building }} {{ row.floor }}</template>
+      <el-table
+        :data="filteredEnterprises"
+        stripe
+      >
+        <el-table-column
+          prop="name"
+          label="企业名称"
+          min-width="200"
+        />
+        <el-table-column
+          prop="industry"
+          label="行业"
+          width="100"
+        />
+        <el-table-column
+          label="位置"
+          width="120"
+        >
+          <template #default="{ row }">
+            {{ row.building }} {{ row.floor }}
+          </template>
         </el-table-column>
-        <el-table-column prop="contact" label="联系人" width="90" />
-        <el-table-column prop="phone" label="电话" width="150" />
-        <el-table-column prop="email" label="邮箱" min-width="170" />
-        <el-table-column prop="employees" label="人数" width="70" align="center" />
+        <el-table-column
+          prop="contact"
+          label="联系人"
+          width="90"
+        />
+        <el-table-column
+          prop="phone"
+          label="电话"
+          width="150"
+        />
+        <el-table-column
+          prop="email"
+          label="邮箱"
+          min-width="170"
+        />
+        <el-table-column
+          prop="employees"
+          label="人数"
+          width="70"
+          align="center"
+        />
       </el-table>
     </el-card>
   </div>

@@ -8,32 +8,76 @@
     <el-card>
       <div class="filter-bar">
         <el-radio-group v-model="filterStatus">
-          <el-radio-button value="">全部</el-radio-button>
-          <el-radio-button value="pending">待处理</el-radio-button>
-          <el-radio-button value="processing">处理中</el-radio-button>
-          <el-radio-button value="completed">已完成</el-radio-button>
+          <el-radio-button value="">
+            全部
+          </el-radio-button>
+          <el-radio-button value="pending">
+            待处理
+          </el-radio-button>
+          <el-radio-button value="processing">
+            处理中
+          </el-radio-button>
+          <el-radio-button value="completed">
+            已完成
+          </el-radio-button>
         </el-radio-group>
-        <el-button type="primary" :icon="Plus" style="margin-left: auto">提交需求</el-button>
+        <el-button
+          type="primary"
+          :icon="Plus"
+          style="margin-left: auto"
+        >
+          提交需求
+        </el-button>
       </div>
 
       <div class="request-list">
-        <div v-for="req in filteredRequests" :key="req.id" class="request-item">
+        <div
+          v-for="req in filteredRequests"
+          :key="req.id"
+          class="request-item"
+        >
           <div class="request-main">
             <div class="request-header">
-              <el-tag size="small" effect="plain">{{ req.type }}</el-tag>
+              <el-tag
+                size="small"
+                effect="plain"
+              >
+                {{ req.type }}
+              </el-tag>
               <span class="request-title">{{ req.title }}</span>
-              <el-tag :type="statusMap[req.status]" size="small">{{ statusLabel[req.status] }}</el-tag>
+              <el-tag
+                :type="statusMap[req.status]"
+                size="small"
+              >
+                {{ statusLabel[req.status] }}
+              </el-tag>
             </div>
-            <p class="request-desc">{{ req.description }}</p>
+            <p class="request-desc">
+              {{ req.description }}
+            </p>
             <div class="request-meta">
               <span>{{ req.company }}</span>
               <span>{{ req.createTime }}</span>
             </div>
           </div>
           <div class="request-actions">
-            <el-button v-if="req.status === 'pending'" type="primary" size="small">受理</el-button>
-            <el-button v-else-if="req.status === 'processing'" type="success" size="small">完成</el-button>
-            <el-button size="small">详情</el-button>
+            <el-button
+              v-if="req.status === 'pending'"
+              type="primary"
+              size="small"
+            >
+              受理
+            </el-button>
+            <el-button
+              v-else-if="req.status === 'processing'"
+              type="success"
+              size="small"
+            >
+              完成
+            </el-button>
+            <el-button size="small">
+              详情
+            </el-button>
           </div>
         </div>
       </div>
